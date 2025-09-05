@@ -1,0 +1,49 @@
+<div class="results-container">
+  <header class="header">
+    <h1>VitalDxRx</h1>
+    <div class="menu-icon">&#9776;</div>
+  </header>
+
+  <section class="results-section">
+    <h2>Your Results</h2>
+
+    <div class="profile-section">
+      <div class="avatar"></div>
+      <div class="info">
+        <p class="name">Name</p>
+        <div class="badge">
+          <span>&#10003;</span> Doctor-Approved Report
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h3>Diagnosis</h3>
+      <p>{{ diagnosis }}</p>
+    </div>
+
+    <div class="section">
+      <h3>Lifestyle & Diet</h3>
+      <p>{{ lifestyle }}</p>
+    </div>
+
+    <div class="section">
+      <h3>Medications</h3>
+      <ul>
+        @for (med of medications; track med.name) {
+          <li>{{ med.name }} – {{ med.dosage }}, {{ med.duration }}</li>
+        }
+      </ul>
+    </div>
+
+    <div class="section">
+      <h3>Follow-up</h3>
+      <p>{{ followUp }}</p>
+    </div>
+
+    <div class="button-group">
+      <button (click)="downloadPDF()">⬇ Download PDF</button>
+      <button (click)="bookAppointment()">📅 Book Appointment</button>
+    </div>
+  </section>
+</div>

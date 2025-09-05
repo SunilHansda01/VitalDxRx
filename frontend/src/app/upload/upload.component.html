@@ -1,0 +1,85 @@
+<div class="content">
+  <h1>VitalDxRx AI</h1>
+
+  <div class="upload-box">
+
+    <!-- Test Reports -->
+    <h3>Current Test Reports</h3>
+    <div class="drop-zone" (drop)="onDrop($event, 'test')" (dragover)="allowDrop($event)">
+      <p>Drag and drop files here</p>
+      <label class="upload-btn">
+        📁 Choose Files
+        <input type="file" hidden multiple (change)="onFileChange($event, 'test')" />
+      </label>
+    </div>
+    <div>
+      @for (file of files.test; track file.name) {
+        <div>{{ file.name }}</div>
+      }
+    </div>
+
+    <!-- Patient History -->
+    <h3>Patient History</h3>
+    <div class="drop-zone" (drop)="onDrop($event, 'history')" (dragover)="allowDrop($event)">
+      <p>Drag and drop files here</p>
+      <label class="upload-btn">
+        📁 Choose Files
+        <input type="file" hidden multiple (change)="onFileChange($event, 'history')" />
+      </label>
+    </div>
+    <div>
+      @for (file of files.history; track file.name) {
+        <div>{{ file.name }}</div>
+      }
+    </div>
+
+    <!-- Previous Prescriptions -->
+    <h3>Previous Prescriptions</h3>
+    <div class="drop-zone" (drop)="onDrop($event, 'prescriptions')" (dragover)="allowDrop($event)">
+      <p>Drag and drop files here</p>
+      <label class="upload-btn">
+        📁 Choose Files
+        <input type="file" hidden multiple (change)="onFileChange($event, 'prescriptions')" />
+      </label>
+    </div>
+    <div>
+      @for (file of files.prescriptions; track file.name) {
+        <div>{{ file.name }}</div>
+      }
+    </div>
+
+    <!-- Manual Notes Textarea -->
+    <div class="manual-entry">
+      <label for="prescriptionNotes"><strong>Enter Prescription Notes (optional):</strong></label>
+      <textarea
+        id="prescriptionNotes"
+        rows="4"
+        [(ngModel)]="prescriptionNotes"
+        placeholder="Type previous prescriptions here..."
+        class="notes-area"
+      ></textarea>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="actions">
+      <button class="btn cancel" (click)="cancel()">Cancel</button>
+      <button class="btn next" (click)="next()">Analyse and Send to Doctor</button>
+    </div>
+
+    <!-- Report Preview -->
+    @if (doctorReport) {
+      <div>
+        <h3>Doctor Report</h3>
+        <pre>{{ doctorReport }}</pre>
+      </div>
+    }
+
+    @if (patientReport) {
+      <div>
+        <h3>Patient Report</h3>
+        <pre>{{ patientReport }}</pre>
+      </div>
+    }
+
+  </div>
+</div>

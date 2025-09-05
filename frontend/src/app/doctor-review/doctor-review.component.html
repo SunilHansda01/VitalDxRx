@@ -1,0 +1,34 @@
+<div class="review-container">
+  <h2>Vitals Review</h2>
+
+  <!-- Doctor Report Section -->
+  @if (doctorReport) {
+    <h3>Doctor Report</h3>
+    <pre>{{ doctorReport }}</pre>
+  }
+
+  <!-- Patient Report Section -->
+  @if (patientReport) {
+    <h3>Patient Report</h3>
+    <pre>{{ patientReport }}</pre>
+  }
+
+  <!-- No Reports Section -->
+  @if (!doctorReport && !patientReport) {
+    <p>No analysis data found. Please upload and analyze reports first.</p>
+  }
+
+  <!-- Back to Upload Button -->
+  <button routerLink="/upload" class="back-btn">⬅ Back to Upload</button>
+
+  <!-- Action Buttons -->
+  <div class="action-buttons">
+    <button class="back-btn" (click)="downloadPDF(doctorReport, 'Doctor_Report')">
+      ⬇ Download Doctor Report as PDF
+    </button>
+
+    <button class="back-btn" (click)="downloadPDF(patientReport, 'Patient_Report')">
+      ⬇ Download Patient Report as PDF
+    </button>
+  </div>
+</div>

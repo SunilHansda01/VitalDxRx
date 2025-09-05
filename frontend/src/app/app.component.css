@@ -1,0 +1,35 @@
+.container {
+  display: flex;
+  height: 100vh;
+  font-family: Arial, sans-serif;
+}
+
+.sidebar {
+  width: 200px;
+  background-color: #f4f4f4;
+  padding: 20px;
+  border-right: 1px solid #ccc;
+}
+
+.step {
+  padding: 12px;
+  cursor: pointer;
+  border-left: 4px solid transparent;
+  margin-bottom: 10px;
+  transition: background 0.2s;
+}
+
+.step:hover {
+  background-color: #eaeaea;
+}
+
+.selected {
+  font-weight: bold;
+  background-color: #ddd;
+  border-left: 4px solid #333;
+}
+
+.router-content {
+  flex-grow: 1;
+  padding: 20px;
+}
