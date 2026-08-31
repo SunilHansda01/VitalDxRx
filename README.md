@@ -1,52 +1,159 @@
-You are a good match for the hands-on AI Engineer profile: ~75%, but not yet a full GenAI Architect / technical-lead match. The JD combines both levels, so you should apply—especially if they are hiring across experience bands as stated.
+GenAI Medical Assistant
 
-Your strongest alignment:
+An AI-powered medical-information assistant that retrieves relevant context from curated documents before generating a response. The project was built during a CGI internal hackathon to demonstrate a practical, safety-aware Retrieval-Augmented Generation (RAG) application.
 
-Zycus requirement	Your evidence
-Python + AI frameworks	Python, FastAPI, LangGraph, LangChain, Azure OpenAI
-Agentic workflows and tool orchestration	LangGraph workflows, custom tools, routing, context grounding, MCP knowledge
-RAG and vector databases	Document ingestion, embeddings, pgvector hybrid search, reranking, guardrails
-Evaluation and validation	Pytest evaluation harness for recall, accuracy, safety, regression; output validation
-Distributed/cloud-native engineering	AsyncIO, FastAPI, Kafka, Redis, Docker, Kubernetes, GCP/Azure, CI/CD
-Enterprise automation workflows	Metadata-driven orchestration and monitoring of 200+ enterprise pipelines
-Security foundations	JWT, Vault, secrets management, validation, controlled integrations
-Reliability and observability	Retries, failure recovery, structured logging, monitoring, performance tuning
+Important: This application provides informational assistance only. It is not a diagnostic tool and must not replace advice from a qualified healthcare professional.
 
-Your real gaps—not disqualifiers, but prepare for them:
+Highlights
 
-No proven production multi-agent system at SaaS scale.
-No direct ownership of multi-tenant isolation, tenant-scoped vector retrieval, RBAC/ABAC, or enterprise compliance.
-No demonstrated fine-tuning/domain adaptation.
-Procurement/S2P domain is missing, but this is preferred—not required.
-The JD uses “architect” and “lead”; with 3 years, position yourself as a hands-on AI Engineer who can grow into architecture ownership, not as an AI architect leading teams.
+Exposes asynchronous HTTP APIs using FastAPI for symptom input, retrieval, and response generation.
 
-For this JD, your summary should be:
+Uses Azure OpenAI for embeddings and context-grounded answer generation.
 
-AI/Backend Software Engineer with 3 years of experience building Python-based workflow automation and AI-enabled services using FastAPI, LangGraph, LangChain, RAG, SQL, Redis, Kafka, and cloud-native platforms. Hands-on experience designing agentic workflows with custom tools, context grounding, validation layers, and retrieval pipelines using pgvector hybrid search and reranking. Experienced in scalable asynchronous services, enterprise workflow orchestration, automated testing, observability, CI/CD, and secure secrets management across GCP and Azure environments.
+Implements a RAG pipeline with document parsing, chunking, embeddings, and PostgreSQL + pgvector storage.
 
-Add these only if you can explain them:
+Combines vector similarity with keyword-based retrieval through hybrid search, then reranks the candidates before generation.
 
-Agentic AI: Multi-Agent Orchestration, Tool Calling, Agent Memory Concepts, Planning and Routing, Human-in-the-Loop, Guardrails, RAG Evaluation, LLM Observability, Prompt Versioning, Multi-Tenant RAG Concepts
+Applies semantic guardrails and output validation to reduce unsupported or unsafe responses.
 
-Your best positioning in an interview:
+Includes a pytest evaluation harness for retrieval recall, response accuracy, safety compliance, and regression checks.
 
-“My strongest experience is hands-on Python backend and enterprise workflow automation, and I have applied that foundation to LangGraph-based agentic workflows and RAG systems. I focus on production concerns—tool boundaries, validation, observability, retries, secure secret handling, evaluation, and scalable API integration. While I have not yet owned a large multi-tenant SaaS Agentic AI platform end to end, I understand the architecture needed and can contribute immediately to building those components.”
+Runs as a containerized application with Docker.
 
-This is one of the better AI-role matches for your profile.
+Architecture
 
-Yesterday 11:29 PM
-What exceptional work have you done?  
+flowchart LR
+    U["User / UI"] --> A["FastAPI service"]
+    A --> R["Hybrid retrieval + reranking"]
+    R --> V["PostgreSQL + pgvector"]
+    R --> L["Azure OpenAI"]
+    L --> G["Guardrails + validation"]
+    G --> A
 
-One of my most impactful contributions was building reusable, metadata-driven Python modules and asynchronous FastAPI services to automate and govern more than 200 enterprise ETL workflows. I owned key parts of the design, development, testing, and operational reliability, including validation, retries, failure recovery, structured logging, and monitoring. This reduced manual pipeline setup by 40% and improved metadata retrieval performance by 30%.
+Request Flow
 
-I also automated validation, packaging, and deployment for 1,200+ platform artifacts through reusable GitLab CI/CD modules, reducing deployment effort by 50%. More recently, I applied the same production mindset to Agentic AI and RAG workflows—adding tool boundaries, context grounding, output validation, and automated evaluation for accuracy and safety.
+The user submits symptoms or a medical-information question through the API.
 
-Today 1:27 PM
-add a readme for my genai medial assistant hackathono project to add in the github
+The service validates the request and creates an embedding for the query.
 
-Created the GitHub-ready README with project overview, RAG architecture, setup instructions, testing, safety guardrails, and future improvements.
+Hybrid search retrieves relevant chunks from pgvector-backed knowledge storage.
 
-README.md
+A reranker selects the most useful context for the query.
 
-README.md
-Document
+Azure OpenAI generates a response constrained by the retrieved context.
+
+Guardrails validate the output before the API returns the final response.
+
+Tech Stack
+
+Area
+
+Technologies
+
+Backend
+
+Python, FastAPI, AsyncIO
+
+LLM
+
+Azure OpenAI
+
+RAG
+
+LangChain, embeddings, hybrid search, reranking
+
+Data
+
+PostgreSQL, pgvector
+
+Quality
+
+pytest, retrieval and safety evaluation
+
+UI
+
+Angular
+
+Deployment
+
+Docker
+
+Local Setup
+
+Prerequisites
+
+Python 3.10+
+
+PostgreSQL with the pgvector extension enabled
+
+Azure OpenAI endpoint, API key, and model deployment names
+
+Docker (optional)
+
+1. Clone and configure
+
+git clone <your-repository-url>
+cd genai-medical-assistant
+cp .env.example .env
+
+Configure the required values in .env:
+
+AZURE_OPENAI_ENDPOINT=<your-endpoint>
+AZURE_OPENAI_API_KEY=<your-api-key>
+AZURE_OPENAI_CHAT_DEPLOYMENT=<chat-model-deployment>
+AZURE_OPENAI_EMBEDDING_DEPLOYMENT=<embedding-model-deployment>
+DATABASE_URL=postgresql://<user>:<password>@localhost:5432/<database>
+
+2. Install dependencies and run
+
+python -m venv .venv
+source .venv/bin/activate  # Windows: .venv\\Scripts\\activate
+pip install -r requirements.txt
+uvicorn app.main:app --reload
+
+Open the interactive API documentation at http://127.0.0.1:8000/docs.
+
+Docker
+
+docker build -t genai-medical-assistant .
+docker run --env-file .env -p 8000:8000 genai-medical-assistant
+
+Testing and Evaluation
+
+Run automated tests with:
+
+pytest -q
+
+The evaluation suite is intended to verify:
+
+Retrieval recall: whether the relevant source content is returned.
+
+Response quality: whether the answer is supported by retrieved context.
+
+Safety compliance: whether unsafe or unsupported medical guidance is blocked or safely redirected.
+
+Regression behavior: whether changes to prompts, retrieval, or models degrade expected results.
+
+Engineering Considerations
+
+Keep Azure OpenAI credentials in environment variables or a secrets manager—never commit them.
+
+Log request IDs, retrieval metadata, latency, and validation outcomes without logging sensitive user data.
+
+Version prompts and maintain a representative evaluation dataset before changing models or retrieval settings.
+
+Escalate emergency or high-risk medical situations to qualified healthcare services rather than relying on an LLM response.
+
+Future Enhancements
+
+Role-based access control and audit trails.
+
+Source citations with relevance scores in responses.
+
+Human review workflow for high-risk queries.
+
+Continuous monitoring for latency, retrieval quality, safety outcomes, and token cost.
+
+Author
+
+Sunil Hansda — Software Engineer | Python, FastAPI, RAG, Agentic AI
